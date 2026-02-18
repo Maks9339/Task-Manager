@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Менеджер задач</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Менеджер задач студента</h1>
+
+        <div id="stats" class="stats-panel">
+            </div>
+
+        <form id="taskForm" class="task-grid">
+            <input type="hidden" id="editingId">
+            <input type="text" id="title" placeholder="Задача" required>
+            <select id="importance">
+                <option value="важно">Важно</option>
+                <option value="Как будет время">Как будет время</option>
+                <option value="Как будет желание">Как будет желание</option>
+            </select>
+            <input type="number" id="value" placeholder="Срок выполнение в днях" min="0" max="365" required>
+            <select id="status">
+                <option value="выполнено">выполнено</option>
+                <option value="выполняется">выполняется</option>
+                <option value="скоро начну">скоро начну</option>
+            </select>
+            <div class="form-buttons">
+                <button type="submit" id="submitBtn">Сохранить</button>
+                <button type="button" id="resetBtn">Сброс</button>
+            </div>
+        </form>
+
+        <hr>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Поиск задачи...">
+            <select id="filterStatus">
+                <option value="все">Все статусы</option>
+                <option value="выполнено">выполнено</option>
+                <option value="выполняется">выполняется</option>
+                <option value="скоро начну">скоро начну</option>
+            </select>
+            <select id="sortValue">
+                <option value="asc">Кол-во дней (возрс.)</option>
+                <option value="desc">Кол-во дней (убыв.)</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Задача</th>
+                    <th>Важность</th>
+                    <th>Срок в днях</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="taskList"></tbody>
+        </table>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
